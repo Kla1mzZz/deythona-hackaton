@@ -1,0 +1,21 @@
+# Зависимости и результаты сборки
+node_modules
+.next
+out
+build
+npm-debug.log
+
+# Git и IDE
+.git
+.gitignore
+.vscode
+.idea
+
+# Docker файлы
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Секреты
+.env
+.env.local
