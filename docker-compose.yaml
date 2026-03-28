@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  # Бэкенд на NestJS
+  backend:
+    build:
+      context: ./backend # Путь к папке с бэкендом
+      dockerfile: Dockerfile
+    ports:
+      - '3000:3000' # Внешний порт 3000 : Внутренний 3000
+    environment:
+      - DAYTONA_API_KEY=dtn_d51553d86131f65a2e937abaac1977adb30da7595641710d4fd1e9e49e9f3613
+      - NODE_ENV=production
+    restart: always
+
+  # Фронтенд на Next.js
+  frontend:
+    build:
+      context: ./frontend # Путь к папке с фронтендом
+      dockerfile: Dockerfile
+    ports:
+      - '3001:3001' # Внешний порт 3001 : Внутренний 3000
+    environment:
+      - NODE_ENV=production
+      # Если фронту нужно знать адрес бека, добавь его тут:
+      # - NEXT_PUBLIC_API_URL=http://localhost:3000
+    restart: always
+    depends_on:
+      - backend # Фронт подождет, пока запустится контейнер бекенда
