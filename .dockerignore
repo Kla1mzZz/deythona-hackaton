@@ -1,0 +1,18 @@
+# Зависимости и билды
+node_modules
+dist
+npm-debug.log
+
+# Git и IDE
+.git
+.gitignore
+.vscode
+.idea
+
+# Docker файлы
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Секреты (лучше передавать через ENV)
+.env
